@@ -1,7 +1,7 @@
 name: Build AssetStudioMobile APK
 
 on:
-  workflow_dispatch: # 允许在网页上手动点击触发
+  workflow_dispatch:
 
 jobs:
   build:
@@ -25,8 +25,13 @@ jobs:
         yes | sdkmanager --licenses > /dev/null 2>&1 || true
         sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;26.1.10909125" "cmake;3.22.1"
 
-    - name: Build Debug APK
-      run: ./gradlew assembleDebug
+    - name: Grant execute permission
+      run: |
+        chmod +x ./gradlew
+        chmod +x ./build.sh
+
+    - name: Build with build.sh
+      run: ./build.sh
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
